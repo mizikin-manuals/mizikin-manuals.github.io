@@ -7,9 +7,13 @@
   font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   font-size: 16px; line-height: 1.6; font-synthesis: none;
 }
+/* Явный выбор важнее системной темы. Без JavaScript работает системная. */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark;  --bg: #101b20; --surface: #192a2e; --surface-soft: #21383a; --ink: #e7f2ee; --muted: #b1c6c3; --line: #345052; --accent: #91dfcb; --accent-hover: #b7f2e0; --on-accent: #12352d; --header: #101b20; --shadow: 0 12px 36px #0002;  }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #101b20; --surface: #192a2e; --surface-soft: #21383a; --ink: #e7f2ee; --muted: #b1c6c3; --line: #345052; --accent: #91dfcb; --accent-hover: #b7f2e0; --on-accent: #12352d; --header: #101b20; --shadow: 0 12px 36px #0002; }
+  :root:not([data-theme]) { color-scheme: dark;  --bg: #101b20; --surface: #192a2e; --surface-soft: #21383a; --ink: #e7f2ee; --muted: #b1c6c3; --line: #345052; --accent: #91dfcb; --accent-hover: #b7f2e0; --on-accent: #12352d; --header: #101b20; --shadow: 0 12px 36px #0002;  }
 }
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 24px; }
 body { margin: 0; background: var(--bg); color: var(--ink); }
@@ -123,3 +127,44 @@ h3 a:hover { color: var(--accent); text-decoration: underline; }
   .button { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Карта сайта для посетителей: общая палитра и компоненты каталога. */
+.sitemap-main { padding-block: 25px 40px; }
+.breadcrumbs { gap: 10px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+.breadcrumbs a { color: var(--accent); }
+.map-intro { padding-block: 30px 28px; }
+.map-intro h1 { margin-block: 12px 12px; }
+.map-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 15px; box-shadow: var(--shadow); margin-bottom: 20px; padding: 23px 26px; }
+.map-panel-heading { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 14px; }
+.map-panel-heading h2 { font-size: clamp(22px,2.4vw,29px); }
+.map-panel-heading h2 a { color: var(--ink); text-decoration: none; }
+.map-panel-heading h2 a:hover { color: var(--accent); text-decoration: underline; }
+.map-summary { color: var(--muted); font-size: 13px; margin-top: 8px; }
+.map-links { margin: 0; padding: 0; list-style: none; }
+.map-links li + li { border-top: 1px solid var(--line); }
+.map-links a { display: flex; gap: 10px; align-items: baseline; padding: 10px 0; font-size: 14px; line-height: 1.45; text-decoration: none; overflow-wrap: anywhere; }
+.map-links a:hover { text-decoration: underline; }
+.map-number { flex-shrink: 0; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; font-weight: 700; }
+.portal-map-links { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+.portal-map-links li + li { border-top: 0; }
+.portal-map-links a { background: var(--surface-soft); padding: 12px 14px; border-radius: 8px; font-weight: 650; }
+.map-groups { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px 30px; }
+.map-group { min-width: 0; border-top: 1px solid var(--line); padding-top: 12px; }
+.map-group h3 { margin: 0 0 5px; font-size: 16px; letter-spacing: -.015em; }
+.map-technical { display: flex; justify-content: space-between; align-items: baseline; gap: 15px; flex-wrap: wrap; color: var(--muted); font-size: 12px; }
+@media (max-width: 720px) {
+  .map-panel { padding: 18px; }
+  .map-groups, .portal-map-links { grid-template-columns: minmax(0,1fr); }
+  .map-panel-heading { gap: 12px; }
+  .map-panel-heading .button { width: 100%; }
+  .map-intro { padding-block: 24px; }
+  .map-links a { min-height: 44px; }
+}
+
+/* Выбор темы доступен с клавиатуры и не требует внешних ресурсов. */
+.theme-control:not([hidden]) { display: flex; align-items: center; gap: 8px; flex-shrink: 0; font-size: 12px; color: var(--muted); font-weight: 650; }
+.theme-control select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-height: 38px; cursor: pointer; }
+.theme-control select:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 850px) { .header-inner { flex-wrap: wrap; gap: 12px; } }
+@media (max-width: 720px) { .header-inner > nav { order: 3; } .theme-control:not([hidden]) { margin-left: auto; } }
+@media (max-width: 480px) { .theme-control:not([hidden]) { margin-left: 0; } .theme-control select { min-height: 44px; } }
